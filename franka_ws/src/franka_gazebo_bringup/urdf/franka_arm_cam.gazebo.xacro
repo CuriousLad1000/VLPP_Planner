@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="$(arg robot_type)">
+    <xacro:arg name="robot_type" default="fr3"/>
+
+    <!-- Include base robot fr3 -->
+    <xacro:include filename="$(find franka_description)/robots/$(arg robot_type)/$(arg robot_type).urdf.xacro"/>
+
+    <!-- Include gazebo macros -->
+    <xacro:include filename="$(find franka_gazebo_bringup)/urdf/sensors.xacro"/>
+    <xacro:include filename="$(find franka_gazebo_bringup)/urdf/gravity_overrides.xacro"/>
+
+    <xacro:include filename="$(find realsense2_description)/urdf/_d435.urdf.xacro"/>
+    
+    <!-- Arm IMUs -->
+    <!-- arm prefix is inherited from the franka_description xacro -->
+    <xacro:franka_gazebo_arm_imus arm_prefix="$(arg arm_prefix)" robot_type="$(arg robot_type)" imu_side="top"/>
+    <xacro:franka_gazebo_arm_imus arm_prefix="$(arg arm_prefix)" robot_type="$(arg robot_type)" imu_side="bottom"/>
+
+    <!-- Disable gravity on arm links: the example controllers do not
+         implement gravity compensation, so the arms would collapse. -->
+    <xacro:disable_arm_gravity prefix="$(arg arm_prefix)" robot_type="$(arg robot_type)"/>
+
+
+    <!-- Static Intel RealSense D435  -->
+
+    <!-- Define a UNIQUE anchor link for the static camera housing -->
+    <link name="camera_base_mount"/>
+
+    <!-- Create a fixed joint between the existing world frame and our mount -->
+    <joint name="world_to_camera_mount_joint" type="fixed">
+        <parent link="world"/>
+        <child link="camera_base_mount"/>
+        <origin xyz="1.0 0.0 0.5" rpy="0 0 3.14159"/>
+    </joint>
+
+    <!-- Instantiate the D435 camera attached to our new unique mount link -->
+    <!-- Setting origin xyz and rpy to 0 ensures it snaps perfectly to the joint transform -->
+    <xacro:sensor_d435 parent="camera_base_mount" use_nominal_extrinsics="true">
+        <origin xyz="0 0 0" rpy="0 0 0" />
+    </xacro:sensor_d435>
+
+    <!-- Gazebo sensor simulation block modified for Gazebo Sim (Harmonic) -->
+    <gazebo reference="camera_link">
+        <sensor name="realsense_d435" type="rgbd_camera">
+            <always_on>true</always_on>
+            <update_rate>30.0</update_rate>
+            <visualize>true</visualize>
+            
+            <!-- Modern Gazebo Sim topic definition format -->
+            <topic>/camera</topic>
+            <gz_frame_id>camera_depth_optical_frame</gz_frame_id>
+            <pose>0 0 0 0 0 0</pose>
+            <camera name="camera">
+                <horizontal_fov>1.5184</horizontal_fov>
+                <image>
+                    <width>640</width>
+                    <height>480</height>
+                    <format>R8G8B8</format>
+                </image>
+                <clip>
+                    <near>0.1</near>
+                    <far>10.0</far>
+                </clip>
+            </camera>
+        </sensor>
+    </gazebo>
+
+
+    <!-- Wrist camera Intel RealSense D435 -->
+    <xacro:sensor_d435 parent="fr3_hand" name="wrist_camera" use_nominal_extrinsics="true">
+    <origin xyz="0.035 0 0.03" rpy="3.14159 -1.5708 0"/>
+    </xacro:sensor_d435>
+
+
+    <gazebo reference="wrist_camera_link">
+        <sensor name="realsense_d435_wrist" type="rgbd_camera">
+            <always_on>true</always_on>
+            <update_rate>30</update_rate>
+            <visualize>true</visualize>
+
+            <topic>/wrist_camera</topic>
+            <gz_frame_id>wrist_camera_depth_optical_frame</gz_frame_id>
+            <pose>0 0 0 0 0 0</pose>
+            <camera name="camera">
+                <horizontal_fov>1.5184</horizontal_fov>
+                <image>
+                    <width>640</width>
+                    <height>480</height>
+                    <format>R8G8B8</format>
+                </image>
+                <clip>
+                    <near>0.1</near>
+                    <far>10.0</far>
+                </clip>
+            </camera>
+        </sensor>
+    </gazebo>
+
+    <gazebo>
+    <!-- Force Gazebo Sim to load the sensor engine -->
+    <plugin
+        filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+        <render_engine>ogre2</render_engine>
+    </plugin>
+    </gazebo>
+
+</robot>
