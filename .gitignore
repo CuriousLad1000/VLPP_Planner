@@ -1,3 +1,4 @@
+*.pyc
 **/build/
 **/install/
 **/log/
@@ -19,3 +20,28 @@
 .python_history
 .profile
 /ws_moveit/.vscode
+/.nv/ComputeCache
+.sudo_as_admin_successful
+/.ipython
+/.jupyter
+/vlp
+*.bin
+/RoboSpection_main
+**/.ipynb_checkpoints/
+vision_language_path_planner/code/3D_models/SDF/update_glb.py
+vision_language_path_planner/code/3D_models/SDF/update_stl.py
+**/Olds/
+*.npy
+/vision_language_path_planner/Visual_Inspection
+/vision_language_path_planner/RoboSpection_code
+/vision_language_path_planner/code/VI_appdata
+/vision_language_path_planner/code/Code snips
+vision_language_path_planner/code/Auto_gui.py
+vision_language_path_planner/code/Cluster_selection_gui.py
+vision_language_path_planner/code/Code_snip_Sim_Real_camera_Frames.ipynb
+vision_language_path_planner/code/Front_gui.py
+vision_language_path_planner/code/Manual_gui.py
+vision_language_path_planner/code/Profile_selection_gui.py
+vision_language_path_planner/code/Replay_gui.py
+vision_language_path_planner/code/Save_gui.py
+vision_language_path_planner/code/Settings_gui.py

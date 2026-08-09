@@ -148,18 +148,6 @@ def generate_launch_description():
         function=get_robot_description,
         args=[robot_type, load_gripper, franka_hand])
 
-    # Gazebo Sim
-    # os.environ['GZ_SIM_RESOURCE_PATH'] = os.path.dirname(
-    #     get_package_share_directory('franka_description'))
-    # gazebo_empty_world = IncludeLaunchDescription(
-    #     PathJoinSubstitution([
-    #         FindPackageShare('ros_gz_sim'),
-    #         'launch',
-    #         'gz_sim.launch.py'
-    #     ]),
-    #     launch_arguments={'gz_args': gz_args}.items(),
-    # )
-
     # Gazebo Sim Environment Setup
     franka_desc_dir = os.path.dirname(get_package_share_directory('franka_description'))
     
@@ -204,7 +192,12 @@ def generate_launch_description():
             # Wrist Camera Topics
             '/wrist_camera/image@sensor_msgs/msg/Image[gz.msgs.Image',
             '/wrist_camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo',
-            '/wrist_camera/depth_image@sensor_msgs/msg/Image[gz.msgs.Image'
+            '/wrist_camera/depth_image@sensor_msgs/msg/Image[gz.msgs.Image',
+
+            # For Spawning 3D Models via Python code...
+            '/world/empty/create@ros_gz_interfaces/srv/SpawnEntity',
+            '/world/empty/set_pose@ros_gz_interfaces/srv/SetEntityPose',
+            '/world/empty/remove@ros_gz_interfaces/srv/DeleteEntity'
 
             ],
         output='screen'

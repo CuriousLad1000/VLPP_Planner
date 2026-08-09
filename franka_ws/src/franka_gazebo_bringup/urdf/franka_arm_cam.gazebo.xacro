@@ -51,14 +51,14 @@
             <gz_frame_id>camera_depth_optical_frame</gz_frame_id>
             <pose>0 0 0 0 0 0</pose>
             <camera name="camera">
-                <horizontal_fov>1.5184</horizontal_fov>
+                <horizontal_fov>1.2112</horizontal_fov>
                 <image>
                     <width>640</width>
                     <height>480</height>
                     <format>R8G8B8</format>
                 </image>
                 <clip>
-                    <near>0.1</near>
+                    <near>0.11</near>
                     <far>10.0</far>
                 </clip>
             </camera>
@@ -82,16 +82,24 @@
             <gz_frame_id>wrist_camera_depth_optical_frame</gz_frame_id>
             <pose>0 0 0 0 0 0</pose>
             <camera name="camera">
-                <horizontal_fov>1.5184</horizontal_fov>
+                <horizontal_fov>1.2112</horizontal_fov>  <!--changed from <horizontal_fov>1.5184</horizontal_fov> to match realsense-->
                 <image>
                     <width>640</width>
                     <height>480</height>
                     <format>R8G8B8</format>
                 </image>
                 <clip>
-                    <near>0.1</near>
+                    <!-- Real D435 hardware limit is ~0.11m at 640x480 changed from 0.10-->
+                    <near>0.11</near>
                     <far>10.0</far>
                 </clip>
+                 <!-- 
+                <noise>
+                    <type>gaussian</type>
+                    <mean>0.0</mean>
+                    <stddev>0.007</stddev>
+                </noise>
+                -->
             </camera>
         </sensor>
     </gazebo>

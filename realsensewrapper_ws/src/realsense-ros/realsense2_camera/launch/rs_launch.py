@@ -19,6 +19,7 @@ from launch import LaunchDescription
 import launch_ros.actions
 from launch.actions import DeclareLaunchArgument, OpaqueFunction, LogInfo
 from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node
 
 configurable_parameters = [{'name': 'camera_name',                  'default': 'camera', 'description': 'camera unique name'},
                            {'name': 'camera_namespace',             'default': 'camera', 'description': 'namespace for camera'},
@@ -84,8 +85,11 @@ configurable_parameters = [{'name': 'camera_name',                  'default': '
                            {'name': 'rotation_filter.enable',       'default': 'false', 'description': 'enable rotation_filter'},
                            {'name': 'rotation_filter.rotation',     'default': '0.0',   'description': 'rotation value: 0.0, 90.0, -90.0, 180.0'},
                            {'name': 'spatial_filter.enable',        'default': 'false', 'description': 'enable_spatial_filter'},
+                           {'name': 'spatial_filter.filter_magnitude',        'default': '2', 'description': 'Number of filter iterations'},
                            {'name': 'temporal_filter.enable',       'default': 'false', 'description': 'enable_temporal_filter'},
+                           {'name': 'temporal_filter.filter_smooth_alpha',       'default': '0.5', 'description': 'The Alpha factor in an exponential moving average with Alpha=1 - no filter. Alpha = 0 - infinite filter'},
                            {'name': 'disparity_filter.enable',      'default': 'false', 'description': 'enable_disparity_filter'},
+                           {'name': 'disparity_to_depth.enable',    'default': 'false', 'description': 'enable_disparity_filter'},
                            {'name': 'hole_filling_filter.enable',   'default': 'false', 'description': 'enable_hole_filling_filter'},
                            {'name': 'hdr_merge.enable',             'default': 'false', 'description': 'hdr_merge filter enablement flag'},
                            {'name': 'wait_for_device_timeout',      'default': '-1.', 'description': 'Timeout for waiting for device to connect (Seconds)'},
@@ -164,6 +168,17 @@ def launch_setup(context, params, param_name_suffix=''):
     ]
 
 def generate_launch_description():
+
+        # Add the Static Transform Publisher node to bridge the offset
+    static_tf_bridge = Node(
+        package='tf2_ros',
+        executable='static_transform_publisher',
+        name='camera_link_tf_publisher',
+        arguments=['0.011', '0.018', '0.013', '0.0', '0.0', '0.0', 'wrist_camera_bottom_screw_frame', 'realsense_link']
+    )
+
+
     return LaunchDescription(declare_configurable_parameters(configurable_parameters) + [
-        OpaqueFunction(function=launch_setup, kwargs = {'params' : set_configurable_parameters(configurable_parameters)})
+        OpaqueFunction(function=launch_setup, kwargs = {'params' : set_configurable_parameters(configurable_parameters)}),
+        static_tf_bridge
     ])
