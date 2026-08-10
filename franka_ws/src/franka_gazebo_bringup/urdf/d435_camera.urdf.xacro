@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="external_camera">
+    
+    <xacro:include filename="$(find realsense2_description)/urdf/_d435.urdf.xacro"/>
+
+    <!-- The root link for the standalone model -->
+    <link name="camera_base_mount"/>
+
+    <!-- Instantiate the D435 camera attached to the root -->
+    <xacro:sensor_d435 parent="camera_base_mount" use_nominal_extrinsics="true">
+        <origin xyz="0 0 0" rpy="0 0 0" />
+    </xacro:sensor_d435>
+
+    <gazebo reference="camera_link">
+        <sensor name="realsense_d435" type="rgbd_camera">
+            <always_on>true</always_on>
+            <update_rate>30.0</update_rate>
+            <visualize>true</visualize>
+            <topic>/camera</topic>
+            <gz_frame_id>camera_depth_optical_frame</gz_frame_id>
+            <pose>0 0 0 0 0 0</pose>
+            <camera name="camera">
+                <horizontal_fov>1.2112</horizontal_fov>
+                <image>
+                    <width>640</width>
+                    <height>480</height>
+                    <format>R8G8B8</format>
+                </image>
+                <clip>
+                    <near>0.11</near>
+                    <far>10.0</far>
+                </clip>
+            </camera>
+        </sensor>
+    </gazebo>
+
+    <!-- Make the base link hover in mid-air and broadcast dynamically -->
+    <gazebo reference="camera_base_mount">
+        <gravity>false</gravity>
+        <kinematic>true</kinematic>
+    </gazebo>
+
+    <!-- NEW: Force Gazebo to publish ONLY the main model pose directly! -->
+    <gazebo>
+        <plugin filename="gz-sim-pose-publisher-system" name="gz::sim::systems::PosePublisher">
+            <publish_model_pose>true</publish_model_pose>
+            
+            <!-- Turn off all the extra local poses that are confusing the bridge! -->
+            <publish_link_pose>false</publish_link_pose>
+            <publish_collision_pose>false</publish_collision_pose>
+            <publish_visual_pose>false</publish_visual_pose>
+            <publish_nested_model_pose>false</publish_nested_model_pose>
+            
+            <use_pose_vector_msg>false</use_pose_vector_msg>
+            <update_frequency>30.0</update_frequency>
+        </plugin>
+    </gazebo>
+
+</robot>

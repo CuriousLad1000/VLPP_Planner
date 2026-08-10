@@ -28,8 +28,6 @@
 *.bin
 /RoboSpection_main
 **/.ipynb_checkpoints/
-vision_language_path_planner/code/3D_models/SDF/update_glb.py
-vision_language_path_planner/code/3D_models/SDF/update_stl.py
 **/Olds/
 *.npy
 /vision_language_path_planner/Visual_Inspection
@@ -45,3 +43,5 @@ vision_language_path_planner/code/Profile_selection_gui.py
 vision_language_path_planner/code/Replay_gui.py
 vision_language_path_planner/code/Save_gui.py
 vision_language_path_planner/code/Settings_gui.py
+vision_language_path_planner/3D_models/SDF/update_stl.py
+vision_language_path_planner/3D_models/SDF/update_glb.py

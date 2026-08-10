@@ -138,11 +138,18 @@ def generate_launch_description():
         controller_name,
         default_value='gravity_compensation_example_controller',
         description='The controller name to be used. You can choose one from the franka_example_controllers.')
+    '''    
     gz_args_launch_argument = DeclareLaunchArgument(
         gz_args_name,
         default_value='-r empty.sdf',
         description='Extra args to be forwared to gazebo')
-
+    '''
+    # Update this path if your workspace is located somewhere else
+    gz_args_launch_argument = DeclareLaunchArgument(
+        gz_args_name,
+        default_value=f'-r /home/ubuntu/vision_language_path_planner/3D_models/gz_world_sdf/no_shadow_empty.sdf',
+        description='Extra args to be forwared to gazebo')
+    
     # Get robot description
     robot_state_publisher = OpaqueFunction(
         function=get_robot_description,
@@ -195,9 +202,13 @@ def generate_launch_description():
             '/wrist_camera/depth_image@sensor_msgs/msg/Image[gz.msgs.Image',
 
             # For Spawning 3D Models via Python code...
-            '/world/empty/create@ros_gz_interfaces/srv/SpawnEntity',
-            '/world/empty/set_pose@ros_gz_interfaces/srv/SetEntityPose',
-            '/world/empty/remove@ros_gz_interfaces/srv/DeleteEntity'
+            '/world/no_shadow_empty/create@ros_gz_interfaces/srv/SpawnEntity',
+            '/world/no_shadow_empty/set_pose@ros_gz_interfaces/srv/SetEntityPose',
+            '/world/no_shadow_empty/remove@ros_gz_interfaces/srv/DeleteEntity',
+            
+            # Added bridge for live entity pose tracking from Gazebo ---
+            '/model/external_camera/pose@geometry_msgs/msg/Pose[gz.msgs.Pose'
+            
 
             ],
         output='screen'
@@ -221,6 +232,39 @@ def generate_launch_description():
         args=[controller]
     )
 
+
+#    --- NEW: Read External Camera URDF and start a State Publisher ---
+    ext_cam_urdf_path = '/home/ubuntu/vision_language_path_planner/3D_models/realsense_camera/external_d435_cam.urdf'
+    try:
+        with open(ext_cam_urdf_path, 'r') as f:
+            ext_cam_urdf_str = f.read()
+    except FileNotFoundError:
+        ext_cam_urdf_str = ""
+
+    ext_cam_state_publisher = Node(
+        package='robot_state_publisher',
+        executable='robot_state_publisher',
+        name='ext_camera_state_publisher',
+        output='both',
+        parameters=[
+            {'robot_description': ext_cam_urdf_str},
+            {'use_sim_time': True}
+        ],
+        # Remap the topic so it doesn't overwrite Franka's robot_description!
+        remappings=[
+            ('/robot_description', '/external_camera/robot_description')
+        ]
+    )
+
+
+
+    # Execute Python TF tracker script (will publish updated camera TFs after fetching from Gazebo to make sure moving camera always has correct TF)
+    tracker_path = '/home/ubuntu/vision_language_path_planner/3D_models/realsense_camera/camera_tf_tracker.py'
+    live_tf_tracker = ExecuteProcess(
+        cmd=['python3', '-u', tracker_path],
+        output='screen'
+    )
+
     return LaunchDescription([
         load_gripper_launch_argument,
         franka_hand_launch_argument,
@@ -230,9 +274,11 @@ def generate_launch_description():
         gz_args_launch_argument,
         gazebo_empty_world,
         robot_state_publisher,
+        ext_cam_state_publisher,
         static_tf_node,
         spawn,
         bridge,
+        live_tf_tracker,
         RegisterEventHandler(
             event_handler=OnProcessExit(
                 target_action=spawn,
