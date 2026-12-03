@@ -20,13 +20,13 @@
         <geometry>
           <mesh>
             <uri>file:///home/ubuntu/vision_language_path_planner/3D_models/SDF/STLs/Stator.stl</uri>
-            <scale>0.008 0.008 0.008</scale>
+            <scale>0.01 0.01 0.01</scale>
           </mesh>
         </geometry>
         <material>
-          <ambient>0.5 0.5 0.5 1</ambient>
-          <diffuse>0.5 0.5 0.5 1</diffuse>
-          <specular>0.1 0.1 0.1 1</specular>
+          <ambient>0.8510 0.4275 0.0000 1.0000</ambient>
+          <diffuse>0.8510 0.4275 0.0000 1.0000</diffuse>
+          <specular>0.1000 0.1000 0.1000 1.0000</specular>
         </material>
       </visual>
       <collision name="collision">
@@ -34,7 +34,7 @@
         <geometry>
           <mesh>
             <uri>file:///home/ubuntu/vision_language_path_planner/3D_models/SDF/STLs/Stator.stl</uri>
-            <scale>0.008 0.008 0.008</scale>
+            <scale>0.01 0.01 0.01</scale>
           </mesh>
         </geometry>
       </collision>

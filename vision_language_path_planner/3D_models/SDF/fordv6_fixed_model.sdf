@@ -20,13 +20,13 @@
         <geometry>
           <mesh>
             <uri>file:///home/ubuntu/vision_language_path_planner/3D_models/SDF/STLs/fordv6_fixed.stl</uri>
-            <scale>0.005 0.005 0.005</scale>
+            <scale>0.003 0.003 0.003</scale>
           </mesh>
         </geometry>
         <material>
-          <ambient>0.5 0.5 0.5 1</ambient>
-          <diffuse>0.5 0.5 0.5 1</diffuse>
-          <specular>0.1 0.1 0.1 1</specular>
+          <ambient>0.6667 0.3333 0.0000 1.0000</ambient>
+          <diffuse>0.6667 0.3333 0.0000 1.0000</diffuse>
+          <specular>0.1000 0.1000 0.1000 1.0000</specular>
         </material>
       </visual>
       <collision name="collision">
@@ -34,7 +34,7 @@
         <geometry>
           <mesh>
             <uri>file:///home/ubuntu/vision_language_path_planner/3D_models/SDF/STLs/fordv6_fixed.stl</uri>
-            <scale>0.005 0.005 0.005</scale>
+            <scale>0.003 0.003 0.003</scale>
           </mesh>
         </geometry>
       </collision>

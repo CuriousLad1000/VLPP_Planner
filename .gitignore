@@ -45,3 +45,16 @@ vision_language_path_planner/code/Save_gui.py
 vision_language_path_planner/code/Settings_gui.py
 vision_language_path_planner/3D_models/SDF/update_stl.py
 vision_language_path_planner/3D_models/SDF/update_glb.py
+vision_language_path_planner/Dataset_Images
+/.triton
+.asoundrc/
+.asoundrc
+.streamlit/
+.vlm_viewer_spool/
+fix_video_nodes.sh
+*.log
+.wget-hsts
+/sam3
+realsense
+realsense_rqt_exposure_config
+frames_2026-11-07_11.56.49.gv

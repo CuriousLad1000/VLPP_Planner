@@ -210,6 +210,25 @@ def generate_launch_description():
         parameters=[robot_description],
     )
 
+
+    world_tf = Node(
+        package="tf2_ros",
+        executable="static_transform_publisher",
+        arguments=["--frame-id", "world", "--child-frame-id", "base"],
+    )
+
+    hand_to_camera = Node(
+        package="tf2_ros",
+        executable="static_transform_publisher",
+        name="hand_to_realsense_tf",
+        arguments=[
+            "--x", "0.0475", "--y", "-0.0175", "--z", "0.0406",
+            "--roll", "3.14159", "--pitch", "-1.5708", "--yaw", "0",
+            "--frame-id", "fr3_hand",
+            "--child-frame-id", "realsense_link",
+        ],
+    )
+
     ros2_controllers_path = os.path.join(
         get_package_share_directory('franka_fr3_moveit_config'),
         'config',
@@ -306,6 +325,8 @@ def generate_launch_description():
          db_arg,
          rviz_node,
          robot_state_publisher,
+         world_tf,
+         hand_to_camera,
          run_move_group_node,
          ros2_control_node,
          joint_state_publisher,

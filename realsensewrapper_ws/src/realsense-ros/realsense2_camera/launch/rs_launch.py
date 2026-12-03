@@ -170,15 +170,15 @@ def launch_setup(context, params, param_name_suffix=''):
 def generate_launch_description():
 
         # Add the Static Transform Publisher node to bridge the offset
-    static_tf_bridge = Node(
-        package='tf2_ros',
-        executable='static_transform_publisher',
-        name='camera_link_tf_publisher',
-        arguments=['0.011', '0.018', '0.013', '0.0', '0.0', '0.0', 'wrist_camera_bottom_screw_frame', 'realsense_link']
-    )
+    # static_tf_bridge = Node(
+    #     package='tf2_ros',
+    #     executable='static_transform_publisher',
+    #     name='camera_link_tf_publisher',
+    #     arguments=['0.011', '0.018', '0.013', '0.0', '0.0', '0.0', 'wrist_camera_bottom_screw_frame', 'realsense_link']
+    # )
 
 
     return LaunchDescription(declare_configurable_parameters(configurable_parameters) + [
         OpaqueFunction(function=launch_setup, kwargs = {'params' : set_configurable_parameters(configurable_parameters)}),
-        static_tf_bridge
+        #static_tf_bridge
     ])
