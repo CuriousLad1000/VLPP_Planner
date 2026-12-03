@@ -1,10 +1,10 @@
-# RoboSpection
-Human-Robot Collaborative Visual Inspection with Large Language Models
+# VLPP: Vision Language Coverage Path Planner
+VLM based Coverage path planner for Agentic Object Inspection
 
 <br/>
 
 <p align="Center">
-  <img src="https://raw.githubusercontent.com/wiki/CuriousLad1000/RoboSpection/images/26346747174cadc7acc0963949487b33d1ce7132.png">
+  <img src="Demo%20Videos%20and%20Images/images/engine_cover.png">
 </p>
 
 <br/>
@@ -50,7 +50,7 @@ questions.
 <br/>
 
 <p align="Center">
-  <img src="https://raw.githubusercontent.com/wiki/CuriousLad1000/RoboSpection/images/50fb156b8ff8e9321d4f10520cef4f61bd9d8a3b.png">
+  <img src="Demo%20Videos%20and%20Images/images/Block_diagram_Agentic_VLPP_V2.png">
   Block diagram of the system
 </p>
 
@@ -85,8 +85,8 @@ questions.
 <br/>
 
 <p align="Center">
-  <img src="https://raw.githubusercontent.com/wiki/CuriousLad1000/RoboSpection/images/a852eed3648e381f41cdaf01de17b4595fc6f919.png">
-  Bevel gear assembly inspection
+  <img src="Demo%20Videos%20and%20Images/images/black_connector.jpg">
+  Connector with wire inspection
 </p>
 
 <br/>
@@ -94,44 +94,44 @@ questions.
 
 
 <p align="Center">
-  <img src="https://raw.githubusercontent.com/wiki/CuriousLad1000/RoboSpection/images/3f1b43feb4aa27b2b2eca073b84b7e6472c123a4.png">
+  <img src="Demo%20Videos%20and%20Images/images/black_seat.jpg">
+  Black stool inspection
+</p>
+
+<br/>
+<br/>
+
+
+<p align="Center">
+  <img src="Demo%20Videos%20and%20Images/images/car_bonnet.jpg">
+  Car bonnet inspection
+</p>
+
+<br/>
+<br/>
+
+
+<p align="Center">
+  <img src="Demo%20Videos%20and%20Images/images/car_windshield.png">
+  Car windshield inspection
+</p>
+
+<br/>
+<br/>
+
+
+<p align="Center">
+  <img src="Demo%20Videos%20and%20Images/images/laptop.jpg">
+  Multi-object inspection
+</p>
+
+<br/>
+<br/>
+
+
+<p align="Center">
+  <img src="Demo%20Videos%20and%20Images/images/engine_block_full.png">
   Engine block inspection
-</p>
-
-<br/>
-<br/>
-
-
-<p align="Center">
-  <img src="https://raw.githubusercontent.com/wiki/CuriousLad1000/RoboSpection/images/0e8de826cef42b2f1420d691731e5fff87cf72a6.png">
-  Transmission gearbox inspection
-</p>
-
-<br/>
-<br/>
-
-
-<p align="Center">
-  <img src="https://raw.githubusercontent.com/wiki/CuriousLad1000/RoboSpection/images/c4ae0d68a3ae016a7f7dbb242a67bca87d67629d.png">
-  Multi-Object inspection
-</p>
-
-<br/>
-<br/>
-
-
-<p align="Center">
-  <img src="https://raw.githubusercontent.com/wiki/CuriousLad1000/RoboSpection/images/c5a1548dcbd33e649b86b0da41785688f1ee9b52.png">
-  Aircraft wing inspection
-</p>
-
-<br/>
-<br/>
-
-
-<p align="Center">
-  <img src="https://raw.githubusercontent.com/wiki/CuriousLad1000/RoboSpection/images/2a4e00ff15e35a893ad02ac80d8d8c02d49713bf.png">
-  Suction roll inspection (real use case)
 </p>
 
 <br/>
@@ -146,34 +146,49 @@ questions.
 
 <br/>
 
+**Yellow bench inspection**
+
+https://github.com/user-attachments/assets/c212c7e9-c0ac-4766-a4ca-3674650c2b41
+
+
+
+**Dummy roll inspection**
+
+https://github.com/user-attachments/assets/8fa80032-9c3d-48e9-9943-204344ec5776
+
+
+
+**Black stool inspection**
+
+https://github.com/user-attachments/assets/26f75d7e-49b5-4b3f-86ca-cb3d8d81f95d
+
+
+
+**Car roof inspection**
+
+https://github.com/user-attachments/assets/4e147dc8-4201-4303-924d-9f101cc3650f
+
+
+**Crankshaft inspection**
+
+
+https://github.com/user-attachments/assets/3789f704-3015-46ba-b473-d17e525d88b5
+
+
+
 **Engine block inspection**
 
-https://github.com/user-attachments/assets/41f2dfbc-b09c-4193-9cbd-f5924491ea19
+
+https://github.com/user-attachments/assets/5585e788-315c-46a4-bdec-7c6f3fc29783
 
 
-**Bevel gear assembly inspection**
 
-https://github.com/user-attachments/assets/bdec2d5e-08e2-44dd-b4ea-069dc5573f34
-
-
-**Aeroplane wing inspection**
-
-https://github.com/user-attachments/assets/22dddbce-6a30-407d-8ac4-8e0af9e9027e
+**Engine cover inspection**
 
 
-**Multi Object Inspection Part 1 of 3**
-
-https://github.com/user-attachments/assets/b991a8f3-5849-4598-8876-783f34d613f3
+https://github.com/user-attachments/assets/417f4090-f798-4414-bccc-c9684579d1cf
 
 
-**Multi Object Inspection Part 2 of 3**
-
-https://github.com/user-attachments/assets/852b54a6-3c7f-4cc1-8263-40984d46c5d2
-
-
-**Multi Object Inspection Part 3 of 3**
-
-https://github.com/user-attachments/assets/83b68070-1c51-4078-8ae1-8506eb676647
 
 
 **Note:** Please check the Demo_Photos_and_Videos directory for full videos.
