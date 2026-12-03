@@ -210,7 +210,6 @@ https://github.com/user-attachments/assets/417f4090-f798-4414-bccc-c9684579d1cf
 - Coverage depends on the SAM 3 mask. A partial mask can leave parts of the surface uncovered.
 - Reflective and transparent objects degrade depth sensing, which affects robot target generation even when the waypoints are correct.
 - Generation is stochastic. With vague instructions, the model may choose different coverage patterns for the same object.
-- Training used simulated and code-generated data, so performance on real data may be lower than in simulation.
 
 
 
