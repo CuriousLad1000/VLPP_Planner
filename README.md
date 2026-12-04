@@ -68,6 +68,7 @@ After which you can provide the inspection instructions.
 
 
 
+
 ## Hardware used
 
 -   Franka Research 3
@@ -94,7 +95,7 @@ After which you can provide the inspection instructions.
 <br/>
 
 <p align="Center">
-  <img src="Demo%20Videos%20and%20Images/images/black_connector.jpg">
+  <img src="https://github.com/user-attachments/assets/a94e706b-371f-44c9-bcc9-15e4ea0acd00">
   Connector with wire inspection
 </p>
 
@@ -103,7 +104,7 @@ After which you can provide the inspection instructions.
 
 
 <p align="Center">
-  <img src="Demo%20Videos%20and%20Images/images/black_seat.jpg">
+  <img src="https://github.com/user-attachments/assets/5222c019-05fd-4154-a742-e2501d042c8a">
   Black stool inspection
 </p>
 
@@ -157,19 +158,23 @@ After which you can provide the inspection instructions.
 
 **Yellow bench inspection**
 
-https://github.com/user-attachments/assets/c212c7e9-c0ac-4766-a4ca-3674650c2b41
+https://github.com/user-attachments/assets/d6d7ec99-718d-43e9-ba0b-f189834b3878
 
 
 
-**Dummy roll inspection**
+**Black connector inspection**
 
-https://github.com/user-attachments/assets/8fa80032-9c3d-48e9-9943-204344ec5776
+https://github.com/user-attachments/assets/ee794ea7-7a85-4a09-892c-a1dc9ec54ab8
+
+
 
 
 
 **Black stool inspection**
 
-https://github.com/user-attachments/assets/26f75d7e-49b5-4b3f-86ca-cb3d8d81f95d
+https://github.com/user-attachments/assets/197683aa-daba-4b05-a995-856e959070cc
+
+
 
 
 
@@ -195,7 +200,9 @@ https://github.com/user-attachments/assets/5585e788-315c-46a4-bdec-7c6f3fc29783
 **Engine cover inspection**
 
 
-https://github.com/user-attachments/assets/417f4090-f798-4414-bccc-c9684579d1cf
+https://github.com/user-attachments/assets/174dbdff-786b-462c-a3b8-20d540b861a0
+
+
 
 
 
