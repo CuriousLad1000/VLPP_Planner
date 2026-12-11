@@ -166,7 +166,7 @@ class MaskContourUtils:
 
     # Visualization
     @staticmethod
-    def overlay_points_vis( points: List[Tuple[float, float]], marker_radius: int = 3,
+    def overlay_points_vis(image: Union[str, Image.Image], points: List[Tuple[float, float]], marker_radius: int = 3,
         dot_color: Tuple[int, int, int] = (255, 0, 0), line_color: Tuple[int, int, int] = (0, 255, 0),
         line_width: int = 2, connect_dots: bool = True, title: str = "Selected pixels",
         out_path: str = None, ) -> Image.Image:
